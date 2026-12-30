@@ -21,8 +21,8 @@ spec:
           ports:
             - containerPort: 80
       envFrom:
-        - secretRef:
-            name: test-web-secret   
+       - secretRef:
+          name: test-web-secret
           volumeMounts:
           - name: page
             mountPath: /usr/share/nginx/html
