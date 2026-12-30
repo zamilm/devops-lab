@@ -26,6 +26,9 @@ spec:
           volumeMounts:
             - name: page
               mountPath: /usr/share/nginx/html
+            - name: data
+              mountPath: /data
+
           resources:
             requests:
               cpu: "50m"
@@ -37,3 +40,6 @@ spec:
         - name: page
           configMap:
             name: test-web-page
+        - name: data
+          persistentVolumeClaim:
+            claimName: test-web-pvc
